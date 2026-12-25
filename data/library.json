@@ -1,0 +1,418 @@
+[
+{
+"id": "enoch",
+"title": "1 Enoch",
+"author": "Translated by R. H. Charles (1906)",
+"license": "Public Domain",
+"cat": "Pseudepigrapha",
+"file": "books/enoch.json"
+},
+{
+"id": "apoc_1esd",
+"title": "1 Esdras",
+"author": "King James Version · 9 chapters",
+"license": "Public Domain",
+"cat": "Apocrypha",
+"file": "books/apoc_1esd.json"
+},
+{
+"id": "apoc_2esd",
+"title": "2 Esdras",
+"author": "King James Version · 16 chapters",
+"license": "Public Domain",
+"cat": "Apocrypha",
+"file": "books/apoc_2esd.json"
+},
+{
+"id": "apoc_tob",
+"title": "Tobit",
+"author": "King James Version · 14 chapters",
+"license": "Public Domain",
+"cat": "Apocrypha",
+"file": "books/apoc_tob.json"
+},
+{
+"id": "apoc_jdt",
+"title": "Judith",
+"author": "King James Version · 16 chapters",
+"license": "Public Domain",
+"cat": "Apocrypha",
+"file": "books/apoc_jdt.json"
+},
+{
+"id": "apoc_addesth",
+"title": "Additions to Esther",
+"author": "King James Version · 7 chapters",
+"license": "Public Domain",
+"cat": "Apocrypha",
+"file": "books/apoc_addesth.json"
+},
+{
+"id": "apoc_wis",
+"title": "Wisdom of Solomon",
+"author": "King James Version · 19 chapters",
+"license": "Public Domain",
+"cat": "Apocrypha",
+"file": "books/apoc_wis.json"
+},
+{
+"id": "apoc_sir",
+"title": "Sirach (Ecclesiasticus)",
+"author": "King James Version · 51 chapters",
+"license": "Public Domain",
+"cat": "Apocrypha",
+"file": "books/apoc_sir.json"
+},
+{
+"id": "apoc_bar",
+"title": "Baruch",
+"author": "King James Version · 6 chapters",
+"license": "Public Domain",
+"cat": "Apocrypha",
+"file": "books/apoc_bar.json"
+},
+{
+"id": "apoc_prazar",
+"title": "Prayer of Azariah",
+"author": "King James Version · 1 chapter",
+"license": "Public Domain",
+"cat": "Apocrypha",
+"file": "books/apoc_prazar.json"
+},
+{
+"id": "apoc_sus",
+"title": "Susanna",
+"author": "King James Version · 1 chapter",
+"license": "Public Domain",
+"cat": "Apocrypha",
+"file": "books/apoc_sus.json"
+},
+{
+"id": "apoc_bel",
+"title": "Bel and the Dragon",
+"author": "King James Version · 1 chapter",
+"license": "Public Domain",
+"cat": "Apocrypha",
+"file": "books/apoc_bel.json"
+},
+{
+"id": "apoc_prman",
+"title": "Prayer of Manasses",
+"author": "King James Version · 1 chapter",
+"license": "Public Domain",
+"cat": "Apocrypha",
+"file": "books/apoc_prman.json"
+},
+{
+"id": "apoc_1macc",
+"title": "1 Maccabees",
+"author": "King James Version · 16 chapters",
+"license": "Public Domain",
+"cat": "Apocrypha",
+"file": "books/apoc_1macc.json"
+},
+{
+"id": "apoc_2macc",
+"title": "2 Maccabees",
+"author": "King James Version · 15 chapters",
+"license": "Public Domain",
+"cat": "Apocrypha",
+"file": "books/apoc_2macc.json"
+},
+{
+"id": "anf01",
+"title": "The Apostolic Fathers with Justin Martyr and Irenaeus",
+"author": "Ante-Nicene Fathers, vol. 1 · Schaff ed., 1885",
+"license": "Public Domain",
+"cat": "Church Fathers: Ante-Nicene",
+"file": "books/anf01.json"
+},
+{
+"id": "anf02",
+"title": "Fathers of the Second Century: Hermas, Tatian, Athenagoras, Theophilus, and Clement of Alexandria (Entire)",
+"author": "Ante-Nicene Fathers, vol. 2 · Schaff ed., 1885",
+"license": "Public Domain",
+"cat": "Church Fathers: Ante-Nicene",
+"file": "books/anf02.json"
+},
+{
+"id": "anf03",
+"title": "Latin Christianity: Its Founder, Tertullian",
+"author": "Ante-Nicene Fathers, vol. 3 · Schaff ed., 1885",
+"license": "Public Domain",
+"cat": "Church Fathers: Ante-Nicene",
+"file": "books/anf03.json"
+},
+{
+"id": "anf04",
+"title": "Fathers of the Third Century: Tertullian, Part Fourth; Minucius Felix; Commodian; Origen, Parts First and Second",
+"author": "Ante-Nicene Fathers, vol. 4 · Schaff ed., 1885",
+"license": "Public Domain",
+"cat": "Church Fathers: Ante-Nicene",
+"file": "books/anf04.json"
+},
+{
+"id": "anf05",
+"title": "Fathers of the Third Century: Hippolytus, Cyprian, Caius, Novatian, Appendix",
+"author": "Ante-Nicene Fathers, vol. 5 · Schaff ed., 1885",
+"license": "Public Domain",
+"cat": "Church Fathers: Ante-Nicene",
+"file": "books/anf05.json"
+},
+{
+"id": "anf06",
+"title": "Fathers of the Third Century: Gregory Thaumaturgus, Dionysius the Great, Julius Africanus, Anatolius, and Minor Writers, Methodius, Arnobius",
+"author": "Ante-Nicene Fathers, vol. 6 · Schaff ed., 1885",
+"license": "Public Domain",
+"cat": "Church Fathers: Ante-Nicene",
+"file": "books/anf06.json"
+},
+{
+"id": "anf07",
+"title": "Fathers of the Third and Fourth Centuries: Lactantius, Venantius, Asterius, Victorinus, Dionysius, Apostolic Teaching and Constitutions, Homily, and Liturgies",
+"author": "Ante-Nicene Fathers, vol. 7 · Schaff ed., 1885",
+"license": "Public Domain",
+"cat": "Church Fathers: Ante-Nicene",
+"file": "books/anf07.json"
+},
+{
+"id": "anf08",
+"title": "The Twelve Patriarchs, Excerpts and Epistles, The Clementia, Apocrypha, Decretals, Memoirs of Edessa and Syriac Documents, Remains of the First Age",
+"author": "Ante-Nicene Fathers, vol. 8 · Schaff ed., 1885",
+"license": "Public Domain",
+"cat": "Church Fathers: Ante-Nicene",
+"file": "books/anf08.json"
+},
+{
+"id": "anf09",
+"title": "The Gospel of Peter, The Diatessaron of Tatian, The Apocalypse of Peter, the Vision of Paul, The Apocalypse of the Virgin and Sedrach, The Testament of Abraham, The Acts of Xanthippe and Polyxena, The Narrative of Zosimus, The Apology of Aristides, The Epistles of Clement (complete text), Origen’s Commentary on John, Books 1–10, and Commentary on Matthew, Books 1, 2, and 10–14.",
+"author": "Ante-Nicene Fathers, vol. 9 · Schaff ed., 1885",
+"license": "Public Domain",
+"cat": "Church Fathers: Ante-Nicene",
+"file": "books/anf09.json"
+},
+{
+"id": "npnf1_01",
+"title": "The Confessions and Letters of St. Augustine, with a Sketch of his Life and Work",
+"author": "Nicene and Post-Nicene Fathers, Series 1, vol. 1 · Schaff ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 1",
+"file": "books/npnf1_01.json"
+},
+{
+"id": "npnf1_02",
+"title": "St. Augustine's City of God and Christian Doctrine",
+"author": "Nicene and Post-Nicene Fathers, Series 1, vol. 2 · Schaff ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 1",
+"file": "books/npnf1_02.json"
+},
+{
+"id": "npnf1_03",
+"title": "On the Holy Trinity; Doctrinal Treatises; Moral Treatises",
+"author": "Nicene and Post-Nicene Fathers, Series 1, vol. 3 · Schaff ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 1",
+"file": "books/npnf1_03.json"
+},
+{
+"id": "npnf1_04",
+"title": "Augustine: The Writings Against the Manichaeans and Against the Donatists",
+"author": "Nicene and Post-Nicene Fathers, Series 1, vol. 4 · Schaff ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 1",
+"file": "books/npnf1_04.json"
+},
+{
+"id": "npnf1_05",
+"title": "St. Augustine: Anti-Pelagian Writings",
+"author": "Nicene and Post-Nicene Fathers, Series 1, vol. 5 · Schaff ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 1",
+"file": "books/npnf1_05.json"
+},
+{
+"id": "npnf1_06",
+"title": "St. Augustine: Sermon on the Mount; Harmony of the Gospels; Homilies on the Gospels",
+"author": "Nicene and Post-Nicene Fathers, Series 1, vol. 6 · Schaff ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 1",
+"file": "books/npnf1_06.json"
+},
+{
+"id": "npnf1_07",
+"title": "St. Augustine: Homilies on the Gospel of John; Homilies on the First Epistle of John; Soliloquies",
+"author": "Nicene and Post-Nicene Fathers, Series 1, vol. 7 · Schaff ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 1",
+"file": "books/npnf1_07.json"
+},
+{
+"id": "npnf1_08",
+"title": "St. Augustine: Exposition on the Book of Psalms",
+"author": "Nicene and Post-Nicene Fathers, Series 1, vol. 8 · Schaff ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 1",
+"file": "books/npnf1_08.json"
+},
+{
+"id": "npnf1_09",
+"title": "St. Chrysostom: On the Priesthood; Ascetic Treatises; Select Homilies and Letters; Homilies on the Statutes",
+"author": "Nicene and Post-Nicene Fathers, Series 1, vol. 9 · Schaff ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 1",
+"file": "books/npnf1_09.json"
+},
+{
+"id": "npnf1_10",
+"title": "St. Chrysostom: Homilies on the Gospel of Saint Matthew",
+"author": "Nicene and Post-Nicene Fathers, Series 1, vol. 10 · Schaff ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 1",
+"file": "books/npnf1_10.json"
+},
+{
+"id": "npnf1_11",
+"title": "Saint Chrysostom: Homilies on the Acts of the Apostles and the Epistle to the Romans",
+"author": "Nicene and Post-Nicene Fathers, Series 1, vol. 11 · Schaff ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 1",
+"file": "books/npnf1_11.json"
+},
+{
+"id": "npnf1_12",
+"title": "Saint Chrysostom: Homilies on the Epistles of Paul to the Corinthians",
+"author": "Nicene and Post-Nicene Fathers, Series 1, vol. 12 · Schaff ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 1",
+"file": "books/npnf1_12.json"
+},
+{
+"id": "npnf1_13",
+"title": "Saint Chrysostom: Homilies on Galatians, Ephesians, Philippians, Colossians, Thessalonians, Timothy, Titus, and Philemon",
+"author": "Nicene and Post-Nicene Fathers, Series 1, vol. 13 · Schaff ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 1",
+"file": "books/npnf1_13.json"
+},
+{
+"id": "npnf1_14",
+"title": "Saint Chrysostom: Homilies on the Gospel of St. John and the Epistle to the Hebrews",
+"author": "Nicene and Post-Nicene Fathers, Series 1, vol. 14 · Schaff ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 1",
+"file": "books/npnf1_14.json"
+},
+{
+"id": "npnf2_01",
+"title": "Eusebius Pamphilius: Church History, Life of Constantine, Oration in Praise of Constantine",
+"author": "Nicene and Post-Nicene Fathers, Series 2, vol. 1 · Schaff and Wace ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 2",
+"file": "books/npnf2_01.json"
+},
+{
+"id": "npnf2_02",
+"title": "Socrates and Sozomenus Ecclesiastical Histories",
+"author": "Nicene and Post-Nicene Fathers, Series 2, vol. 2 · Schaff and Wace ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 2",
+"file": "books/npnf2_02.json"
+},
+{
+"id": "npnf2_03",
+"title": "Theodoret, Jerome, Gennadius, & Rufinus: Historical Writings",
+"author": "Nicene and Post-Nicene Fathers, Series 2, vol. 3 · Schaff and Wace ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 2",
+"file": "books/npnf2_03.json"
+},
+{
+"id": "npnf2_04",
+"title": "Athanasius: Select Works and Letters",
+"author": "Nicene and Post-Nicene Fathers, Series 2, vol. 4 · Schaff and Wace ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 2",
+"file": "books/npnf2_04.json"
+},
+{
+"id": "npnf2_05",
+"title": "Gregory of Nyssa: Dogmatic Treatises, Etc.",
+"author": "Nicene and Post-Nicene Fathers, Series 2, vol. 5 · Schaff and Wace ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 2",
+"file": "books/npnf2_05.json"
+},
+{
+"id": "npnf2_06",
+"title": "Jerome: The Principal Works of St. Jerome",
+"author": "Nicene and Post-Nicene Fathers, Series 2, vol. 6 · Schaff and Wace ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 2",
+"file": "books/npnf2_06.json"
+},
+{
+"id": "npnf2_07",
+"title": "Cyril of Jerusalem, Gregory Nazianzen",
+"author": "Nicene and Post-Nicene Fathers, Series 2, vol. 7 · Schaff and Wace ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 2",
+"file": "books/npnf2_07.json"
+},
+{
+"id": "npnf2_08",
+"title": "Basil: Letters and Select Works",
+"author": "Nicene and Post-Nicene Fathers, Series 2, vol. 8 · Schaff and Wace ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 2",
+"file": "books/npnf2_08.json"
+},
+{
+"id": "npnf2_09",
+"title": "Hilary of Poitiers, John of Damascus",
+"author": "Nicene and Post-Nicene Fathers, Series 2, vol. 9 · Schaff and Wace ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 2",
+"file": "books/npnf2_09.json"
+},
+{
+"id": "npnf2_10",
+"title": "Ambrose: Selected Works and Letters",
+"author": "Nicene and Post-Nicene Fathers, Series 2, vol. 10 · Schaff and Wace ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 2",
+"file": "books/npnf2_10.json"
+},
+{
+"id": "npnf2_11",
+"title": "Sulpitius Severus, Vincent of Lerins, John Cassian",
+"author": "Nicene and Post-Nicene Fathers, Series 2, vol. 11 · Schaff and Wace ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 2",
+"file": "books/npnf2_11.json"
+},
+{
+"id": "npnf2_12",
+"title": "Leo the Great, Gregory the Great",
+"author": "Nicene and Post-Nicene Fathers, Series 2, vol. 12 · Schaff and Wace ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 2",
+"file": "books/npnf2_12.json"
+},
+{
+"id": "npnf2_13",
+"title": "Gregory the Great (II), Ephraim Syrus, Aphrahat",
+"author": "Nicene and Post-Nicene Fathers, Series 2, vol. 13 · Schaff and Wace ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 2",
+"file": "books/npnf2_13.json"
+},
+{
+"id": "npnf2_14",
+"title": "The Seven Ecumenical Councils",
+"author": "Nicene and Post-Nicene Fathers, Series 2, vol. 14 · Schaff and Wace ed.",
+"license": "Public Domain",
+"cat": "Church Fathers: Nicene and Post-Nicene, Series 2",
+"file": "books/npnf2_14.json"
+}
+]
