@@ -614,15 +614,33 @@ function artInline(b, c, n){
   });
   return out;
 }
+// the Apocrypha is in the Library, one section per chapter: its pictures go in there the same way
+const ART_LIB = { Tob:'apoc_tob', Jdt:'apoc_jdt', Bar:'apoc_bar', Sus:'apoc_sus', Bel:'apoc_bel', '1Macc':'apoc_1macc', '2Macc':'apoc_2macc' };
+const ART_LIB_NAME = { Tob:'Tobit', Jdt:'Judith', Bar:'Baruch', Sus:'Susanna', Bel:'Bel and the Dragon', '1Macc':'1 Maccabees', '2Macc':'2 Maccabees' };
+async function libArt(id, n){
+  const b = Object.keys(ART_LIB).find(k => ART_LIB[k]===id); if(!b) return;
+  await artReady;
+  if(cur.lib!==id || cur.n!==n || $('text').querySelector('figure.art')) return;
+  const sups = {}; $('text').querySelectorAll('sup.vn').forEach(x => sups[x.textContent.trim()] ||= x);
+  const figs = artInline(b, n+1, Math.max(1, ...Object.keys(sups).map(Number))) || {};
+  for(const v in figs){
+    const at = sups[v] && sups[v].closest('p'); if(!at) continue;
+    const tmp = document.createElement('div'); tmp.innerHTML = figs[v]; const fig = tmp.firstChild;
+    if(at.firstElementChild===sups[v]){ at.before(fig); continue; }
+    const rest = at.cloneNode(false), r = document.createRange(); r.setStartBefore(sups[v]); r.setEndAfter(at.lastChild); rest.append(r.extractContents());
+    at.after(fig, rest);
+  }
+  artHydrate($('text'));
+}
 let artCur = null;
 function openArt(b, c, i){
   const list = chapterArt(b, c); if(!list[i]) return;
   artCur = { b, c, i, list };
-  const e = list[i], refTxt = byId[b].name+' '+c+':'+e.v;
+  const e = list[i], refTxt = (ART_LIB_NAME[b] || byId[b].name)+' '+c+':'+e.v;
   $('avImg').removeAttribute('src'); artSrc(e.it.f).then(u => { if(artCur && artCur.list[artCur.i]===e) $('avImg').src = u; }); $('avImg').alt = e.it.t;
   $('avT').textContent = e.it.t;
-  $('avS').textContent = ART.idx[e.a].credit+(list.length>1 ? ' · '+(i+1)+' of '+list.length : '');
-  $('avGo').textContent = 'Read '+refTxt;
+  $('avS').textContent = (e.it.c || ART.idx[e.a].credit)+(list.length>1 ? ' · '+(i+1)+' of '+list.length : '');
+  $('avGo').textContent = 'Read '+refTxt; $('avPic').hidden = !!ART_LIB[b];
   $('avPrev').hidden = i===0; $('avNext').hidden = i>=list.length-1;
   $('artView').hidden = false; lockPage();
 }
@@ -630,7 +648,7 @@ function closeArt(){ if($('artView').hidden) return; $('artView').hidden = true;
 $('avX').onclick = closeArt;
 $('avPrev').onclick = () => artCur && openArt(artCur.b, artCur.c, artCur.i-1);
 $('avNext').onclick = () => artCur && openArt(artCur.b, artCur.c, artCur.i+1);
-$('avGo').onclick = () => { const { b, c, i, list } = artCur; closeArt(); show(b, c, list[i].v); };
+$('avGo').onclick = () => { const { b, c, i, list } = artCur; closeArt(); if(ART_LIB[b]) showBook(ART_LIB[b], c-1); else show(b, c, list[i].v); };
 $('avPic').onclick = async () => {
   const { b, c, i, list } = artCur, e = list[i];
   try{ await load(b); }catch(err){}
@@ -1391,6 +1409,7 @@ async function showBook(id, n, push=true){
   $('srcNote').textContent = [bk.title, bk.author, 'License: '+bk.license, 'Tap a Scripture reference to open it.'].join(' · ');
   $('text').classList.add('bk'); $('text').classList.remove('strong'); $('main').classList.remove('flowing', 'flowtop');
   $('text').innerHTML = node.h || '<p class="missing">This section has no text.</p>';
+  libArt(id, n);
   if(!navByX) backStack = [];
   navByX = false; updateChip(); updatePlanBar();
   $('prev').disabled = n===0; $('next').disabled = n===bk.nodes.length-1;
