@@ -78,8 +78,8 @@ w.on{background:var(--hl)}
 main.flowing .nav{display:none}
 html{overflow-anchor:none}
 main.flowtop > .chead{display:none}
-#flowPrev{margin-bottom:40px}
-#flowPrev .chead, #flowHead{margin-bottom:18px}
+#flowPrev,.flowOld{margin-bottom:40px}
+#flowPrev .chead, .flowOld .chead, #flowHead{margin-bottom:18px}
 #flowNext{margin-top:40px}
 #flowNext .chead{margin-bottom:18px}
 #text.swl{animation:swl .22s ease-out}
@@ -690,7 +690,6 @@ window.addEventListener('pagehide', saveSpot);
 async function restoreSpot(b, c){
   const s = store.get('spot', null);
   if(!s || s.b!==b || s.c!==c || !(s.v > 1) || Date.now() - s.t > 864e5) return;
-  await Promise.race([artLoaded, new Promise(r => setTimeout(r, 2000))]);
   const el = $('v'+s.v); if(!el || cur.b!==b || cur.c!==c || window.scrollY > 40) return;
   window.scrollTo(0, window.scrollY + el.getBoundingClientRect().top - headerBottom() - 8);
 }
@@ -737,6 +736,7 @@ function prevOf(b, c){
 function dropFlow(){
   const had = $('flowPrev');
   ['flowNext','flowPrev','flowHead'].forEach(id => { const f = $(id); if(f) f.remove(); });
+  document.querySelectorAll('.flowOld').forEach(f => f.remove());
   $('main').classList.remove('flowing', 'flowtop');
   if(had) window.scrollTo(0, 0);
 }
@@ -746,13 +746,15 @@ async function flowCheck(){
   if(!opts.flow || cur.lib || flowBusy || document.querySelector('.sheet.open:not(.info)')) return;
   // reading up into the chapter before: once the current chapter's title has gone below the screen, the one before becomes current
   const fh = $('flowHead');
-  if(fh && fh.getBoundingClientRect().top > window.innerHeight + 40){ promotePrev(); return; }
-  const f = $('flowNext');
-  if(f && f.getBoundingClientRect().top <= headerBottom() + 4){ promoteFlow(); return; }
-  if(!$('flowPrev') && window.scrollY < window.innerHeight*1.2){ await insertPrev(); if(flowBusy) return; }
-  if(f) return;
+  if(fh && $('flowPrev') && fh.getBoundingClientRect().top > window.innerHeight + 40) promotePrev();
+  const fn = $('flowNext');
+  if(fn && fn.getBoundingClientRect().top <= headerBottom() + 4) promoteFlow();
+  // changing what is above the screen means moving the scroll position, which a moving finger would undo: only when all is still
+  if(isStill()){ trimOld(); if(!$('flowPrev') && window.scrollY < window.innerHeight*3){ await insertPrev(); if(flowBusy) return; } }
+  else flowLater();
+  if($('flowNext')) return;
   const left = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
-  if(left > window.innerHeight*1.5) return;
+  if(left > window.innerHeight*2.5) return;
   const nx = nextOf(cur.b, cur.c); if(!nx) return;
   flowBusy = true;
   const at = { b:cur.b, c:cur.c, tr };
@@ -772,36 +774,76 @@ async function insertPrev(){
   let data; try{ data = await load(pv.b); }catch(e){ flowBusy = false; return; }
   flowBusy = false;
   if(at.b!==cur.b || at.c!==cur.c || at.tr!==tr || cur.lib || !opts.flow || $('flowPrev') || lockY!==null) return;
+  if(!isStill()){ flowLater(); return; }
   const verses = data[pv.c-1] || [];
-  const first = $('text').querySelector(':scope > p, :scope > .missing');
-  const y0 = first ? first.getBoundingClientRect().top : 0;
+  const y0 = ($('flowHead') || document.querySelector('main > .chead')).getBoundingClientRect().top;   // the chapter's title: always there, even when the chapter opens with a picture
   const d = document.createElement('div'); d.id = 'flowPrev'; d.dataset.b = pv.b; d.dataset.c = pv.c;
   d.innerHTML = '<div class="chead"><h1>'+esc(byId[pv.b].name+' '+pv.c)+'</h1><small>'+verses.length+' verses</small></div>'+versesHtml(verses, 'pv', artInline(pv.b, pv.c, verses.length));
-  const h = document.createElement('div'); h.id = 'flowHead'; h.className = 'chead';
-  h.innerHTML = '<h1>'+esc($('chTitle').textContent)+'</h1><small>'+esc($('chSub').textContent)+'</small>';
-  $('text').prepend(h); $('text').prepend(d); artHydrate(d);
+  if(!$('flowHead')){
+    const h = document.createElement('div'); h.id = 'flowHead'; h.className = 'chead';
+    h.innerHTML = '<h1>'+esc($('chTitle').textContent)+'</h1><small>'+esc($('chSub').textContent)+'</small>';
+    $('text').prepend(h);
+  }
+  $('text').prepend(d); artHydrate(d);
   $('main').classList.add('flowtop');
   // keep what's on screen in the same place
-  if(first) window.scrollBy(0, first.getBoundingClientRect().top - y0);
+  holdStill($('flowHead'), y0);
 }
-async function promotePrev(){
-  const f = $('flowPrev'); if(!f || flowBusy) return;
-  flowBusy = true;
-  const y = f.querySelector('.chead').getBoundingClientRect().top;
-  await show(f.dataset.b, +f.dataset.c, 0, true, true);
-  const ch = document.querySelector('main > .chead');
-  window.scrollTo(0, window.scrollY + ch.getBoundingClientRect().top - y);
+/* Crossing into another chapter: nothing on screen is redrawn or moved. The chapters already on the page just change roles:
+   the one being read is the direct content of #text (ids v1, v2...), its neighbors sit in #flowPrev (pv...) and #flowNext (fv...). */
+const reId = (nodes, pre) => nodes.forEach(n => { if(n.nodeType===1) n.querySelectorAll('.v[id]').forEach(v => { v.id = pre+v.id.replace(/\D/g,''); }); });
+const curNodes = () => [...$('text').childNodes].filter(n => !(n.nodeType===1 && (/^flow(Prev|Next|Head)$/.test(n.id) || n.classList.contains('flowOld'))));
+function curHead(){ const c = document.createElement('div'); c.className = 'chead'; c.innerHTML = '<h1>'+esc($('chTitle').textContent)+'</h1><small>'+esc($('chSub').textContent)+'</small>'; return c; }
+function holdStill(el, y){ const d = el.getBoundingClientRect().top - y; if(Math.abs(d) >= 1) window.scrollBy(0, d); }
+function nowReading(b, c, sub){
+  cur = { b, c };
+  $('refText').textContent = $('chTitle').textContent = byId[b].name+' '+c; $('chSub').textContent = sub;
+  markVerses();
+  loadNotes(b).then(n => { if(n && cur.b===b && cur.c===c) document.querySelectorAll('#text > p sup[data-v]').forEach(sp => sp.classList.toggle('hasn', !!n[c+':'+sp.dataset.v])); });
+  if(!navByX) backStack = [];
+  navByX = false; updateChip(); updatePlanBar();
+  $('prev').disabled = (b===books[0].id && c===1);
+  $('next').disabled = (b===books[books.length-1].id && c===byId[b].ch);
+  const hash = '#'+b+'-'+c; if(location.hash!==hash) history.replaceState(history.state,'',hash);
+  store.set('pos', { b, c });
 }
-async function promoteFlow(){
+function promoteFlow(){
   const f = $('flowNext'); if(!f || flowBusy) return;
-  flowBusy = true;
-  const y = f.getBoundingClientRect().top;
-  await show(f.dataset.b, +f.dataset.c, 0, true, true);
-  const ch = document.querySelector('main > .chead');
-  window.scrollTo(0, window.scrollY + ch.getBoundingClientRect().top - y);
+  const t = $('text'), head = f.querySelector('.chead'), y = head.getBoundingClientRect().top, b = f.dataset.b, c = +f.dataset.c;
+  const old = $('flowPrev'); if(old){ old.removeAttribute('id'); old.className = 'flowOld'; reId([old], 'ov'); }
+  const nodes = curNodes(), box = document.createElement('div'); box.id = 'flowPrev'; box.dataset.b = cur.b; box.dataset.c = cur.c;
+  t.insertBefore(box, f);
+  const oh = $('flowHead'); if(oh) oh.remove();
+  box.append(curHead(), ...nodes); reId([box], 'pv');
+  head.id = 'flowHead'; reId([f], 'v'); f.replaceWith(...f.childNodes);
+  $('main').classList.add('flowtop'); $('main').classList.remove('flowing');
+  holdStill(head, y);
+  nowReading(b, c, head.querySelector('small').textContent);
 }
-let flowRaf = 0;
-window.addEventListener('scroll', () => { if(!opts.flow || flowRaf) return; flowRaf = requestAnimationFrame(() => { flowRaf = 0; flowCheck(); }); }, { passive:true });
+function promotePrev(){
+  const f = $('flowPrev'); if(!f || flowBusy) return;
+  const t = $('text'), head = f.querySelector('.chead'), y = head.getBoundingClientRect().top, b = f.dataset.b, c = +f.dataset.c;
+  const nx = $('flowNext'); if(nx) nx.remove();
+  const nodes = curNodes(), box = document.createElement('div'); box.id = 'flowNext'; box.dataset.b = cur.b; box.dataset.c = cur.c;
+  const oh = $('flowHead'); if(oh) oh.remove();
+  t.append(box); box.append(curHead(), ...nodes); reId([box], 'fv');
+  head.id = 'flowHead'; reId([f], 'v'); f.replaceWith(...f.childNodes);
+  const o = [...t.querySelectorAll(':scope > .flowOld')].pop();      // the chapter before that may still be here
+  if(o){ o.className = ''; o.id = 'flowPrev'; reId([o], 'pv'); }
+  $('main').classList.add('flowtop', 'flowing');
+  holdStill(head, y);
+  nowReading(b, c, head.querySelector('small').textContent);
+}
+function trimOld(){
+  const olds = document.querySelectorAll('.flowOld'), at = $('flowPrev') || $('flowHead'); if(!olds.length || !at) return;
+  const y = at.getBoundingClientRect().top; olds.forEach(o => o.remove()); holdStill(at, y);
+}
+let flowRaf = 0, flowTouch = false, flowMoved = -1000, flowIdle = 0;
+const isStill = () => !flowTouch && performance.now() - flowMoved > 150;
+const flowLater = () => { clearTimeout(flowIdle); flowIdle = setTimeout(() => { if(opts.flow) flowCheck(); }, 200); };
+window.addEventListener('touchstart', () => { flowTouch = true; }, { passive:true, capture:true });
+['touchend', 'touchcancel'].forEach(t => window.addEventListener(t, e => { flowTouch = e.touches.length > 0; flowMoved = performance.now(); flowLater(); }, { passive:true, capture:true }));
+window.addEventListener('scroll', () => { flowMoved = performance.now(); flowLater(); if(!opts.flow || flowRaf) return; flowRaf = requestAnimationFrame(() => { flowRaf = 0; flowCheck(); }); }, { passive:true });
 
 /* swipe left or right on the text to change chapter */
 (() => {
@@ -992,7 +1034,7 @@ function selectionQuote(){
   if(cur.lib){ ref = $('refText').textContent; }
   else {
     const el = n => (n.nodeType === 1 ? n : n.parentElement);
-    const box = el(range.startContainer).closest('#flowNext, #flowPrev');
+    const box = el(range.startContainer).closest('#flowNext, #flowPrev, .flowOld');
     const b = box ? box.dataset.b : cur.b, c = box ? +box.dataset.c : cur.c;
     const scope = box ? [...box.querySelectorAll('.v')] : [...$('text').querySelectorAll(':scope > p .v')];
     const vs = scope.filter(v => range.intersectsNode(v)).map(v => +v.id.replace(/\D/g,''));
@@ -2146,7 +2188,7 @@ $('optStrong').onchange = e => { opts.strong=e.target.checked; store.set('strong
 $('text').addEventListener('click', async e => {
   const fig = e.target.closest('figure.art');
   if(fig){ openArt(fig.dataset.b, +fig.dataset.c, +fig.dataset.i); return; }
-  if(e.target.closest('#flowHead')) return;
+  if(e.target.closest('#flowHead, .flowOld')) return;
   const nb = e.target.closest('#flowNext, #flowPrev');
   if(nb){
     // make that chapter the current one, then open what was tapped there
